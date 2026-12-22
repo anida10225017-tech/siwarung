@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SiWarung - Stok Barang Warung</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div id="login-page" class="auth-container">
+    <div class="auth-card">
+      <h1>SiWarung</h1>
+      <p class="subtitle">Masuk untuk mengelola stok barang warung</p>
+      <form id="login-form">
+        <label for="username">Username</label>
+        <input type="text" id="username" placeholder="Contoh: admin" required />
+
+        <label for="password">Password / PIN</label>
+        <input type="password" id="password" placeholder="Masukkan PIN" required />
+
+        <p id="login-error" class="error-msg"></p>
+        <button type="submit" class="btn-primary">Masuk</button>
+      </form>
+      <p class="hint">Akun awal: <b>admin</b> | Password: <b>1234</b></p>
+    </div>
+  </div>
+
+  <div id="dashboard-page" class="app-container hidden">
+    <header class="topbar">
+      <div>
+        <h2>SiWarung</h2>
+        <span id="user-greeting">Halo, admin</span>
+      </div>
+      <button id="logout-btn" class="btn-danger">Keluar</button>
+    </header>
+
+    <section class="summary-grid">
+      <div class="card">
+        <span>Total Jenis Barang</span>
+        <strong id="total-jenis">0</strong>
+      </div>
+      <div class="card warning">
+        <span>Stok Menipis (&le; batas min.)</span>
+        <strong id="total-menipis">0</strong>
+      </div>
+      <div class="card">
+        <span>Total Nilai Modal</span>
+        <strong id="total-modal">Rp 0</strong>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h3 id="form-title">Tambah Barang Baru</h3>
+      <form id="item-form" class="form-grid">
+        <input type="hidden" id="edit-id" />
+        <input type="text" id="kode" placeholder="Kode (mis: BRG001)" required />
+        <input type="text" id="nama" placeholder="Nama Barang" required />
+        <select id="kategori">
+          <option value="Sembako">Sembako</option>
+          <option value="Minuman">Minuman</option>
+          <option value="Snack">Snack</option>
+          <option value="Kebutuhan Rumah">Kebutuhan Rumah</option>
+          <option value="Lainnya">Lainnya</option>
+        </select>
+        <input type="number" id="stok" placeholder="Stok" min="0" required />
+        <input type="number" id="minStok" placeholder="Batas Min." min="1" value="5" required />
+        <input type="number" id="hargaBeli" placeholder="Harga Beli (Rp)" min="0" required />
+        <input type="number" id="hargaJual" placeholder="Harga Jual (Rp)" min="0" required />
+        <div class="form-actions">
+          <button type="submit" class="btn-primary" id="save-btn">Simpan Barang</button>
+          <button type="button" class="btn-secondary hidden" id="cancel-edit-btn">Batal</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="table-header">
+        <input type="text" id="search-input" placeholder="Cari nama atau kode barang..." />
+        <label class="checkbox-label">
+          <input type="checkbox" id="filter-low" /> Tampilkan hanya stok menipis
+        </label>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Kode</th>
+              <th>Nama Barang</th>
+              <th>Kategori</th>
+              <th>Stok</th>
+              <th>Harga Jual</th>
+              <th>Aksi Cepat</th>
+            </tr>
+          </thead>
+          <tbody id="stock-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
